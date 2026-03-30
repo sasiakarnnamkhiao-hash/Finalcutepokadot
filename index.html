@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinkjulieland - Welcome to my shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mitr', 'sans-serif'],
+                        heading: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        theme: {
+                            bg: '#FDFBF9', /* Soft Cream Base */
+                            dots: '#FFE8EC', /* Subtle Pink Polka Dots */
+                            card: '#FFFFFF',
+                            textDark: '#4A4A4A',
+                            textMuted: '#7F7F7F',
+                            noteBg: '#F1F1F1',
+                            btnBg: '#F8F1F9',
+                            btnHover: '#F2E8F4',
+                            accent: '#FFB6C1', /* Soft Pink Accent */
+                            purpleSoft: '#E8D1EE',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 15px rgba(0, 0, 0, 0.02)',
+                        'float': '0 10px 25px rgba(0, 0, 0, 0.04)',
+                        'glow': '0 0 15px rgba(253, 176, 192, 0.2)',
+                    },
+                    animation: {
+                        blob: "blob 7s infinite",
+                        float: "float 4s ease-in-out infinite",
+                        floatSlow: "float 6s ease-in-out infinite",
+                        sway: "sway 5s ease-in-out infinite",
+                        pulseSoft: "pulseSoft 3s ease-in-out infinite",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" },
+                        },
+                        float: {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-8px)" },
+                        },
+                        sway: {
+                            "0%, 100%": { transform: "rotate(0deg)" },
+                            "50%": { transform: "rotate(10deg)" },
+                        },
+                        pulseSoft: {
+                            "0%, 100%": { opacity: 1, transform: "scale(1)" },
+                            "50%": { opacity: 0.7, transform: "scale(0.98)" },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            /* Polka Dot Background Fix */
+            background-color: #FAFAFC;
+            background-image: 
+              radial-gradient(#FFE8EC 2px, transparent 2px),
+              radial-gradient(#FFE8EC 2px, #FAFAFC 2px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: #4A4A4A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .modal-open {
+            overflow: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Prevent specific text from breaking lines Fix */
+        .prevent-break {
+            display: inline;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans flex justify-center selection:bg-pink-200 selection:text-pink-900">
+
+    <main class="w-full max-w-[480px] min-h-screen relative pb-16 bg-white shadow-xl sm:my-8 sm:rounded-[40px] overflow-hidden border border-gray-100">
+        
+        <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+            
+            <i class="fa-solid fa-cloud absolute top-[15%] right-[10%] text-pink-200 opacity-60 animate-sway pointer-events-none"></i>
+            <i class="fa-solid fa-moon absolute top-[45%] left-[8%] text-purple-200 opacity-60 animate-sway animation-delay-2000 pointer-events-none"></i>
+            <i class="fa-solid fa-star absolute bottom-[25%] right-[12%] text-pink-300 opacity-60 animate-sway animation-delay-4000 pointer-events-none"></i>
+        </div>
+
+        <div class="relative z-10">
+            
+            <div class="w-full absolute top-0 left-0 z-20 pointer-events-none overflow-hidden">
+                <svg viewBox="0 0 100 20" class="w-full h-full" preserveAspectRatio="none">
+                    <defs>
+                        <pattern id="awningPattern" x="0" y="0" width="10" height="20" patternUnits="userSpaceOnUse">
+                            <rect x="0" y="0" width="5" height="20" fill="#FFE0ED"/> <rect x="5" y="0" width="5" height="20" fill="#FFB6C1"/> </pattern>
+                    </defs>
+                    
+                    <path d="M0,0 H100 V10 Q90,15 80,10 Q70,5 60,10 Q50,15 40,10 Q30,5 20,10 Q10,15 0,10 Z" fill="url(#awningPattern)"/>
+                    
+                    <circle cx="5" cy="11.5" r="1" fill="#FFE0ED"/>
+                    <circle cx="15" cy="6.5" r="1" fill="#FFB6C1"/>
+                    <circle cx="25" cy="11.5" r="1" fill="#FFE0ED"/>
+                    <circle cx="35" cy="6.5" r="1" fill="#FFB6C1"/>
+                    <circle cx="45" cy="11.5" r="1" fill="#FFE0ED"/>
+                    <circle cx="55" cy="6.5" r="1" fill="#FFB6C1"/>
+                    <circle cx="65" cy="11.5" r="1" fill="#FFE0ED"/>
+                    <circle cx="75" cy="6.5" r="1" fill="#FFB6C1"/>
+                    <circle cx="85" cy="11.5" r="1" fill="#FFE0ED"/>
+                    <circle cx="95" cy="6.5" r="1" fill="#FFB6C1"/>
+                </svg>
+            </div>
+            
+            <header class="pt-24 pb-6 px-6 text-center relative flex flex-col items-center">
+                
+                <div class="relative mb-6">
+                    <img src="" alt="Banner" class="w-full rounded-[24px] shadow-sm mb-4">
+                    <p class="absolute -bottom-1 -right-1 font-bold text-base bg-white/50 px-3 py-1.5 rounded-full text-purple-700 prevented-break">เริ่มต้น <span class="font-black text-lg prevented-break">20 b</span></p>
+                    <svg class="absolute -top-3 -right-3 w-6 h-6 animate-pulseSoft" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/></svg>
+                </div>
+
+                <h1 class="font-heading text-4xl font-bold text-theme-textDark mb-1 tracking-wide prevented-break">
+                    Pinkjulieland
+                </h1>
+                <h2 class="font-heading text-xl text-theme-textMuted font-medium mb-1 prevented-break">Welcome to my shop</h2>
+                <p class="text-[15px] leading-relaxed text-theme-textDark">
+                    ร้านจูรับทำเว็บไซต์ครบวงจร <br>
+                    และจำหน่ายแอป Goodnote ทุกรูปแบบ
+                </p>
+            </header>
+
+            <section class="px-5 mb-8 relative">
+                <div class="glass-card p-6 rounded-[28px] shadow-soft border border-white/60 relative overflow-hidden">
+                    <i class="fa-solid fa-cat absolute -top-4 -right-4 w-20 h-20 opacity-[0.03] transform rotate-12 pointer-events-none"></i>
+
+                    <h3 class="font-semibold text-lg mb-4 flex items-center gap-2 relative z-10">
+                        <i class="fa-solid fa-laptop-code text-theme-textMuted text-sm bg-gray-100 p-2 rounded-full"></i> เว็บที่รับทำ
+                    </h3>
+                    
+                    <ul class="space-y-3 text-[15px] text-theme-textDark ml-1">
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-pink-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <i class="fa-solid fa-money-check-dollar text-pink-300 text-[12px]"></i>
+                            </div>
+                            <span>เว็บเรทราคาแอปพรีเมียม</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-purple-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <i class="fa-solid fa-gamepad text-purple-300 text-[12px]"></i>
+                            </div>
+                            <span>เว็บเรทราคารับเติมเกมส์</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-blue-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <i class="fa-solid fa-palette text-blue-300 text-[12px]"></i>
+                            </div>
+                            <span>เว็บเรทราคารับทำป้าย</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-7 h-7 bg-gray-50 rounded-full flex justify-center items-center flex-shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles text-gray-400 text-[12px]"></i>
+                            </div>
+                            <span>เว็บอื่น ๆ สอบถามเพิ่มเติมได้ค่ะ</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openModal()" class="w-full mt-6 bg-theme-textDark text-white py-3.5 rounded-2xl font-medium text-[15px] flex justify-between items-center px-6 shadow-md hover:bg-[#25212A] active:scale-[0.98] transition-all relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+                        <span class="relative z-10 flex items-center gap-1.5"><i class="fa-solid fa-star text-yellow-400 drop-shadow-sm animate-pulseSoft"></i> ตัวอย่างงาน คลิก</span>
+                        <i class="fa-solid fa-chevron-right text-sm opacity-70 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <p class="text-center text-xs text-theme-textMuted mt-3 prevented-break">
+                        กดปุ่มด้านบนเพื่อดูตัวอย่างเว็บน้า
+                    </p>
+                </div>
+            </section>
+
+            <section class="px-5 mb-8 space-y-4">
+                <div class="glass-card p-6 rounded-[28px] shadow-soft border border-white/60 relative">
+                    <div class="absolute -top-7 right-4 w-16 h-16 z-0">
+                        <i class="fa-solid fa-store absolute top-2 right-1 text-4xl text-pink-300 opacity-[0.05] animate-sway pointer-events-none"></i>
+                    </div>
+
+                    <h3 class="font-semibold text-lg mb-3 flex items-center gap-2 relative z-10">
+                        <i class="fa-solid fa-tags text-theme-textMuted bg-gray-100 p-2 rounded-full text-xs"></i> เรทราคารับทำเว็บ
+                    </h3>
+                    <div class="bg-gradient-to-r from-theme-btnBg to-purple-50 border border-purple-50/50 rounded-2xl p-4 mb-4 relative z-10">
+                        <div class="font-semibold text-lg text-theme-textDark prevented-break">🪡 ราคาเริ่มต้น <span class="font-black prevented-break">129.-</span></div>
+                        <div class="text-[13px] mt-1 text-theme-textMuted prevented-break">(สำหรับรายละเอียดไม่เกิน 200 lines และใส่โลโก้อย่างเดียว)</div>
+                    </div>
+                    
+                    <div class="text-[14px] space-y-2 mb-5 relative z-10">
+                        <div class="font-medium text-theme-textDark flex items-center gap-1.5"><i class="fa-solid fa-caret-right text-pink-300"></i> กรณีรายละเอียดเพิ่มขึ้น:</div>
+                        <ul class="space-y-1.5 text-theme-textMuted ml-4 border-l-2 border-pink-100 pl-3">
+                            <li class="prevented-break">เกิน 200 lines เริ่มที่ <span class="text-theme-textDark font-medium prevented-break">139.-</span></li>
+                            <li class="prevented-break">เกิน 400 lines เริ่มที่ <span class="text-theme-textDark font-medium prevented-break">189.-</span></li>
+                            <li class="prevented-break">เกิน 600 lines เริ่มที่ <span class="text-theme-textDark font-medium prevented-break">249.-</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2 text-[14px] bg-white/60 backdrop-blur-sm border border-gray-100 p-4 rounded-2xl relative z-10">
+                        <div class="flex justify-between items-center border-b border-gray-100/80 pb-2">
+                            <span class="text-theme-textMuted"><i class="fa-regular fa-image text-xs mr-1 opacity-60"></i> เพิ่มรูปแบนเนอร์ 1–2 รูป</span>
+                            <span class="font-medium text-theme-textDark prevented-break">+29.-</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-100/80 pb-2 pt-1">
+                            <span class="text-theme-textMuted"><i class="fa-solid fa-pen-nib text-xs mr-1 opacity-60"></i> เปลี่ยนรูปจุดละ</span>
+                            <span class="font-medium text-theme-textDark prevented-break">29.-</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-1">
+                            <span class="text-theme-textMuted"><i class="fa-solid fa-wrench text-xs mr-1 opacity-60"></i> ปรับแก้จุดละ (หลังส่งงาน)</span>
+                            <span class="font-medium text-theme-textDark prevented-break">5.-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-[13px] text-emerald-700 bg-emerald-50/80 border border-emerald-100 px-3 py-2.5 rounded-xl text-center shadow-sm relative z-10 prevented-break">
+                        <i class="fa-solid fa-check-circle mr-1 prevented-break"></i> แก้ไขข้อมูลหลังส่งตรวจสอบ ฟรี 1 ครั้ง
+                    </div>
+                    
+                    <div class="mt-5 text-[12px] text-theme-textMuted leading-relaxed bg-theme-noteBg p-3.5 rounded-2xl text-center relative z-10 border border-gray-50/50 prevented-break">
+                        หมายเหตุ: ราคาขึ้นอยู่กับความละเอียดของข้อมูลและปริมาณเนื้อหา ทางร้านขอสงวนสิทธิ์ในการประเมินราคาตามความเหมาะสมนะคะ ✨
+                    </div>
+                </div>
+            </section>
+
+            <section class="px-5 mb-8">
+                <div class="glass-card p-6 rounded-[28px] shadow-soft border border-white/60">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-theme-textMuted bg-gray-100 p-2 rounded-full text-xs"></i> ขั้นตอน & เงื่อนไข
+                    </h3>
+                    <ul class="space-y-3 text-[14px] text-theme-textDark ml-1">
+                        <li class="flex items-start gap-2.5">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0"></div> 
+                            <span>ตามปกติรองาน 4–8 ชั่วโมง แล้วแต่คิวของวันนั้น ๆ</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 prevented-break">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0"></div> 
+                            <span>งานเร่ง *2 ของราคา</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0"></div> 
+                            <span>สามารถแคปหน้าเว็บที่อยากได้ของร้านเรา มาเป็นเรฟได้ หากไม่แคป แล้วแก้เยอะ จะทำให้กระทบคิวถัดไป เน้นย้ำหลังจากส่งงานให้รีเช็ค ตอบกลับภายในไม่เกิน 30 นาที</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-gray-50/50 rounded-2xl p-4 mt-6 border border-gray-100">
+                        <h4 class="font-medium mb-3 text-theme-textDark flex items-center gap-1.5 prevented-break"><i class="fa-solid fa-cart-arrow-down text-purple-300 prevented-break"></i> ขั้นตอนการสั่ง</h4>
+                        <ol class="space-y-3 text-[13.5px] text-theme-textDark list-decimal list-inside ml-1">
+                            <li class="leading-relaxed">กรอกฟอร์ม เขียนรายละเอียดร้านค้า หรือพิมพ์ข้อมูลร้านค้าส่งมาได้เลย อยากใส่อะไร ใส่ได้ทุกอย่าง</li>
+                            <li class="leading-relaxed">ใส่ลิงก์ตัวอย่างงาน มาเลย หากมีโลโก้ให้แนบมาทีหลัง ใส่ Google Drive ได้</li>
+                            <li class="leading-relaxed prevented-break">ชำระเงินราคาเริ่มต้น ส่งงานให้เช็ค แจ้งยอด ชำระเงินที่เหลือ หากมีรายละเอียดเกินกว่าราคาเริ่มต้น</li>
+                            <li class="leading-relaxed prevented-break">รอรับลิงก์ได้เลย</li>
+                        </ol>
+                    </div>
+
+                    <div class="mt-5 text-[12px] text-theme-textMuted leading-relaxed bg-theme-noteBg p-4 rounded-2xl border border-gray-50/50 prevented-break">
+                        <span class="font-medium text-theme-textDark prevented-break"><i class="fa-solid fa-circle-info text-pink-300 mr-1 prevented-break"></i>#หมายเหตุ</span> เนื่องจากข้อมูลของแต่ละบุคคลมากน้อยไม่เท่ากัน จึงคิดราคาก่อนส่งงานไม่ได้ค่ะ เพื่อความเท่าเทียมทั้ง 2 ฝ่าย ขอสงวนสิทธิ์ในการเก็บค่าบริการแบบข้างต้นค่ะ
+                    </div>
+                </div>
+            </section>
+
+            <section class="px-5 mb-8">
+                <div class="bg-[#FFF4F4]/90 backdrop-blur-sm p-6 rounded-[28px] border border-[#FFE8E8] shadow-sm relative overflow-hidden">
+                    <svg class="absolute -right-4 -top-4 w-20 h-20 text-red-50 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/></svg>
+                    
+                    <h3 class="font-semibold text-lg mb-3 text-red-800 text-center relative z-10 flex items-center justify-center gap-1.5 prevented-break">
+                        <i class="fa-solid fa-map-pin text-red-400"></i> กฎของร้าน <i class="fa-solid fa-map-pin text-red-400"></i>
+                    </h3>
+                    <ul class="space-y-2 text-[14px] text-red-900 relative z-10">
+                        <li class="flex items-start gap-2 bg-white/40 p-2 rounded-xl prevented-break">
+                            <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                            <span>โอนเงินแล้วไม่คืนเงินทุกกรณี ไม่ว่าจะราคาเริ่มต้น หรือ จ่ายเต็มแล้ว</span>
+                        </li>
+                        <li class="flex items-start gap-2 bg-white/40 p-2 rounded-xl prevented-break">
+                            <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                            <span>ยกเลิกหลังตรวจงานแล้ว ไม่คืนเงิน และส่งงานให้ตามปกติ</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="px-5 mb-10">
+                <div class="bg-gradient-to-br from-theme-btnBg to-white p-6 rounded-[28px] shadow-soft border border-purple-100 relative overflow-hidden">
+                    <div class="absolute -right-2 top-4 opacity-20 transform rotate-12">
+                        <i class="fa-solid fa-school text-pink-300 text-6xl opacity-[0.03] prevented-break"></i>
+                    </div>
+
+                    <h3 class="font-semibold text-lg mb-2 flex items-center gap-2 relative z-10 prevented-break">
+                        <i class="fa-solid fa-computer text-purple-400 bg-white p-2 rounded-full shadow-sm prevented-break"></i> คอร์สสอนทำเว็บร้าน สไตล์พิ้งจู
+                    </h3>
+                    <p class="text-[14px] text-theme-textDark mb-4 leading-relaxed relative z-10 prevented-break">
+                        สอนตั้งแต่ 0 → ทำเป็นเว็บใช้งานได้จริง<br>
+                        มีเทมเพลตมากกว่า 5 แบบ แทบจะจีบมือสอน สามารถสอบถาม รีเควสต์ได้ตามใจ <span class="text-pink-400 prevented-break">🎀</span>
+                    </p>
+                    <div class="flex items-end gap-3 mb-5 relative z-10 bg-white/50 inline-flex px-4 py-2 rounded-2xl prevented-break">
+                        <div class="font-bold text-3xl text-theme-textDark prevented-break">299.-</div>
+                        <div class="text-sm text-theme-textMuted line-through mb-1.5 prevented-break">ปกติ 399.-</div>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1fj024BhkgC1ctJeiwyZUG3USteSdzWzr" target="_blank" class="block text-center bg-white border border-purple-100 text-theme-textDark py-3 rounded-2xl text-[14px] font-medium hover:bg-purple-50 transition shadow-sm active:scale-95 relative z-10 group prevented-break">
+                        <i class="fa-regular fa-folder-open text-purple-400 mr-1.5 group-hover:scale-110 transition-transform prevented-break"></i> ดูรายละเอียดคอร์ส
+                    </a>
+                </div>
+            </section>
+
+            <section class="px-5 mt-16 mb-12 flex flex-col items-center relative">
+                
+                <div class="mb-4 relative">
+                    <div class="absolute inset-0 bg-purple-200 rounded-full blur-xl opacity-40"></div>
+                    <svg class="relative z-10 hover:rotate-12 transition-transform duration-300 cursor-pointer animate-sway" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 16 L20 28 C20 28, 30 25, 40 28 L46 16 L48 34 C50 46, 44 52, 30 52 C16 52, 10 46, 12 34 Z" fill="#2E2A36"/>
+                        <ellipse cx="22" cy="36" rx="3.5" ry="3" fill="#E8D1EE" />
+                        <ellipse cx="38" cy="36" rx="3.5" ry="3" fill="#E8D1EE" />
+                        <circle cx="23" cy="35" r="1" fill="#FFFFFF" />
+                        <circle cx="39" cy="35" r="1" fill="#FFFFFF" />
+                        <path d="M28 42 Q30 44 32 42" stroke="#E8D1EE" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <div class="relative mb-6">
+                    <h2 class="font-heading text-2xl font-bold text-theme-textDark tracking-wide prevented-break">Contact</h2>
+                    <div class="absolute -top-4 -right-8 animate-sway animation-delay-2000 prevented-break">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C12 2 13 9 18 12C13 14 12 22 12 22C12 22 11 14 6 12C11 9 12 2 12 2Z" fill="#FDB0C0"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-[320px] space-y-3 relative z-10">
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="https://www.facebook.com/profile.php?id=61554192600355" target="_blank" class="bg-white/80 backdrop-blur-md border border-gray-100 text-theme-textDark rounded-full py-3 px-4 flex justify-center items-center gap-2 text-[15px] font-medium transition hover:bg-theme-btnHover active:scale-95 shadow-sm prevented-break">
+                            <i class="fa-brands fa-facebook text-[#938B9E] text-lg prevented-break"></i> Facebook
+                        </a>
+                        <a href="https://lin.ee/t0qYbAl" target="_blank" class="bg-white/80 backdrop-blur-md border border-gray-100 text-theme-textDark rounded-full py-3 px-4 flex justify-center items-center gap-2 text-[15px] font-medium transition hover:bg-theme-btnHover active:scale-95 shadow-sm prevented-break">
+                            <i class="fa-brands fa-line text-[#938B9E] text-lg prevented-break"></i> Line
+                        </a>
+                    </div>
+                    <div class="flex justify-center">
+                        <a href="https://www.instagram.com/pinkjulie.land" target="_blank" class="bg-white/80 backdrop-blur-md border border-gray-100 text-theme-textDark rounded-full py-3 px-8 flex justify-center items-center gap-2 text-[15px] font-medium transition hover:bg-theme-btnHover active:scale-95 shadow-sm min-w-[180px] prevented-break">
+                            <i class="fa-brands fa-instagram text-[#938B9E] text-lg prevented-break"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="text-center pb-8 pt-4 relative z-10 prevented-break">
+                <p class="text-theme-textDark font-medium flex items-center justify-center gap-2 text-[15px] bg-white/50 inline-flex px-6 py-2 rounded-full backdrop-blur-sm border border-white prevented-break">
+                    <span class="text-yellow-400 animate-pulseSoft prevented-break">✨</span> ขอบคุณที่ไว้วางใจ Pinkjulieland <span class="text-yellow-400 animate-pulseSoft prevented-break">✨</span>
+                </p>
+            </footer>
+        </div>
+
+        <div id="linkModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-5 transition-opacity duration-300 opacity-0 pointer-events-none">
+            <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeModal()"></div>
+            
+            <div id="modalContent" class="glass-panel w-full max-w-[480px] rounded-[32px] p-6 relative z-10 transform scale-95 transition-all duration-300 shadow-2xl border border-white/50 flex flex-col max-h-[90vh]">
+                
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-gray-100/80 rounded-full flex items-center justify-center text-gray-500 hover:bg-pink-100 hover:text-pink-500 transition-colors z-20 shadow-sm prevented-break">
+                    <i class="fa-solid fa-times prevented-break"></i>
+                </button>
+
+                <h3 class="font-sans text-xl font-bold text-center mb-6 mt-2 text-theme-textDark flex items-center justify-center gap-2 prevented-break">
+                    <i class="fa-solid fa-layer-group text-pink-400 text-xl animate-pulseSoft prevented-break"></i> ตัวอย่างงาน
+                </h3>
+                
+                <div class="overflow-y-auto pr-2 pb-2 space-y-6 scrollbar-hide">
+                    
+                    <div class="bg-[#2E2A36]/5 p-4 rounded-[20px] border border-gray-100">
+                        <div class="text-sm font-semibold text-theme-textDark mb-3 pl-1 flex items-center gap-2 prevented-break">
+                            <i class="fa-solid fa-moon text-purple-300 animate-sway prevented-break"></i> 
+                            โทนมืด & แนวเกม (Dark / Game)
+                        </div>
+                        <div class="space-y-2.5">
+                            <a href="https://dd3.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-gray-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm group prevented-break">
+                                <i class="fa-solid fa-link text-gray-300 group-hover:text-purple-400 transition prevented-break"></i> prevented-break dd3.cozyw75.workers.dev
+                            </a>
+                            <a href="https://pinkblue.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-gray-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm group prevented-break">
+                                <i class="fa-solid fa-link text-gray-300 group-hover:text-purple-400 transition prevented-break"></i> prevented-break pinkblue.cozyw75.workers.dev
+                            </a>
+                            <a href="https://pinkdark.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-gray-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm group prevented-break">
+                                <i class="fa-solid fa-link text-gray-300 group-hover:text-purple-400 transition prevented-break"></i> prevented-break pinkdark.cozyw75.workers.dev
+                            </a>
+                            <a href="https://jugame.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-gray-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm group prevented-break">
+                                <i class="fa-solid fa-gamepad text-purple-400 group-hover:scale-110 transition-transform animate-sway prevented-break"></i> prevented-break jugame.cozyw75.workers.dev
+                            </a>
+                            <a href="https://wander.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-gray-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm group prevented-break">
+                                <i class="fa-solid fa-link text-gray-300 group-hover:text-purple-400 transition prevented-break"></i> prevented-break wander.cozyw75.workers.dev
+                            </a>
+                            <a href="https://bibimint.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-gray-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm group prevented-break">
+                                <i class="fa-solid fa-link text-gray-300 group-hover:text-purple-400 transition prevented-break"></i> prevented-break bibimint.cozyw75.workers.dev
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-pink-50/50 p-4 rounded-[20px] border border-pink-100">
+                        <div class="text-sm font-semibold text-pink-700 mb-3 pl-1 flex items-center gap-2 prevented-break">
+                            <i class="fa-solid fa-cloud text-pink-300 animate-sway prevented-break"></i>
+                            พาสเทลน่ารัก (Pastel)
+                        </div>
+                        <div class="space-y-2.5">
+                            <a href="https://wish-uwu.cozyw75.workers.dev/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-pink-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm border border-pink-50 group prevented-break">
+                                <i class="fa-solid fa-heart text-pink-200 group-hover:text-pink-400 group-hover:scale-110 transition-all prevented-break"></i> prevented-break wish-uwu.cozyw75.workers.dev
+                            </a>
+                            <a href="https://regal-torrone-46c94f.netlify.app/" target="_blank" class="flex items-center gap-3 bg-white hover:bg-pink-50 p-3.5 rounded-xl text-[14px] text-theme-textDark font-medium transition shadow-sm border border-pink-50 group prevented-break">
+                                <i class="fa-solid fa-heart text-pink-200 group-hover:text-pink-400 group-hover:scale-110 transition-all prevented-break"></i> prevented-break regal-torrone-46c94f.netlify.app
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://www.facebook.com/profile.php?id=61554192600355" target="_blank" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-50 to-indigo-50 text-indigo-700 py-3.5 rounded-xl text-[14px] font-medium transition active:scale-95 border border-indigo-100 shadow-sm hover:shadow-md prevented-break">
+                            <i class="fa-regular fa-images text-lg prevented-break"></i> prevented-break ดูตัวอย่างเพิ่มเติมที่อัลบั้มเฟสบุ๊ค
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const modal = document.getElementById('linkModal');
+        const modalContent = document.getElementById('modalContent');
+        const body = document.body;
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+                body.classList.add('modal-open');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                body.classList.remove('modal-open');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
